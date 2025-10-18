@@ -21,13 +21,29 @@ namespace Blaga_Antonia_Lab2.Pages.Books
 
         public IActionResult OnGet()
         {
+            ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID", "PublisherName");
+            var autori = _context.Author
+                 .Select(a => new
+                 {
+                     ID = a.ID,
+                     FullName = a.FirstName + " " + a.LastName
+                 });
+               
+            ViewData["AuthorID"] = new SelectList(_context.Author, "ID", "FullName");
+
+          
+
+          
+            
+            
+            Book = new Book();
             return Page();
         }
 
         [BindProperty]
         public Book Book { get; set; } = default!;
+        public SelectList AuthorNameSL { get; set; }
 
-        // For more information, see https://aka.ms/RazorPagesCRUD.
         public async Task<IActionResult> OnPostAsync()
         {
             if (!ModelState.IsValid)
