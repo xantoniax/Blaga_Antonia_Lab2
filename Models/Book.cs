@@ -18,10 +18,10 @@ namespace Blaga_Antonia_Lab2.Models
         public int? PublisherID { get; set; }
         public Publisher? Publisher { get; set; }
 
-        public int AuthorID { get; set; }
+        public int? AuthorID { get; set; }
 
  
-        public Author Author { get; set; }
+        public Author? Author { get; set; }
     }
 }
 

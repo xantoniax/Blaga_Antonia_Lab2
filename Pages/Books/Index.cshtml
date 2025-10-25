@@ -10,6 +10,17 @@
 <p>
     <a asp-page="Create">Create New</a>
 </p>
+
+<form>
+    <p>
+        Filter by Author:
+        <select asp-for="AuthorFilter" asp-items="Model.AuthorNames" class="form-control d-inline w-auto">
+            <option value="">All Authors</option>
+        </select>
+        <input type="submit" value="Filter" class="btn btn-primary" />
+        <a asp-page="./Index" class="btn btn-secondary">Clear Filter</a>
+    </p>
+</form>
 <table class="table">
     <thead>
         <tr>
@@ -17,7 +28,7 @@
                 @Html.DisplayNameFor(model => model.Book[0].Title)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Book[0].Author.LastName)
+                @Html.DisplayNameFor(model => model.Book[0].Author.FullName)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Book[0].Price)
@@ -39,8 +50,8 @@
                 @Html.DisplayFor(modelItem => item.Title)
             </td>
             <td>
-                    @Html.DisplayFor(modelItem => item.Author.FirstName) 
-                    @Html.DisplayFor(modelItem => item.Author.LastName)
+                    @Html.DisplayFor(modelItem => item.Author.FullName) 
+                   
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Price)
