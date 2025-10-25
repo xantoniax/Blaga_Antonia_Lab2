@@ -10,7 +10,7 @@ using Blaga_Antonia_Lab2.Models;
 
 namespace Blaga_Antonia_Lab2.Pages.Books
 {
-    public class CreateModel : PageModel
+    public class CreateModel : BookCategoriesPageModel 
     {
         private readonly Blaga_Antonia_Lab2.Data.Blaga_Antonia_Lab2Context _context;
 
@@ -21,40 +21,46 @@ namespace Blaga_Antonia_Lab2.Pages.Books
 
         public IActionResult OnGet()
         {
-            ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID", "PublisherName");
-            var autori = _context.Author
-                 .Select(a => new
+            
+            var autori = _context.Author.Select(a => new
                  {
                      ID = a.ID,
                      FullName = a.FirstName + " " + a.LastName
                  });
-               
+               ViewData["PublisherID"] = new SelectList(_context.Set<Publisher>(), "ID", "PublisherName");
             ViewData["AuthorID"] = new SelectList(_context.Author, "ID", "FullName");
 
-          
+            var book = new Book();
+            book.BookCategories = new List<BookCategory>();
+            PopulateAssignedCategoryData(_context, book);
 
-          
-            
-            
+
             Book = new Book();
             return Page();
         }
 
         [BindProperty]
-        public Book Book { get; set; } = default!;
-        public SelectList AuthorNameSL { get; set; }
+        public Book Book { get; set; }
 
-        public async Task<IActionResult> OnPostAsync()
-        {
-            if (!ModelState.IsValid)
-            {
-                return Page();
-            }
-
+        public async Task<IActionResult> OnPostAsync(string[] selectedCategories) 
+        { 
+            var newBook = new Book();
+            if (selectedCategories != null) 
+            { 
+                newBook.BookCategories = new List<BookCategory>(); 
+                foreach (var cat in selectedCategories) 
+                { 
+                    var catToAdd = new BookCategory 
+                    { 
+                        CategoryID = int.Parse(cat) 
+                    }; 
+                    newBook.BookCategories.Add(catToAdd); 
+                } } 
+            Book.BookCategories = newBook.BookCategories;
             _context.Book.Add(Book);
-            await _context.SaveChangesAsync();
-
-            return RedirectToPage("./Index");
+            await _context.SaveChangesAsync(); 
+            return RedirectToPage("./Index"); }
+ 
         }
     }
-}
+
