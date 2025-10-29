@@ -26,11 +26,18 @@ namespace Blaga_Antonia_Lab2.Pages.Books
         public int CategoryID { get; set; }
 
         [BindProperty(SupportsGet = true)]
+
+        public string TitleSort { get; set; }
+        public string AuthorSort { get; set; }
+
+        
+        public string CurrentFilter { get; set; }
         public string AuthorFilter { get; set; }
 
         public SelectList AuthorNames { get; set; }
-        public async Task OnGetAsync(int? id, int? categoryID)
-        { IQueryable<string> authorQuery = from a in _context.Author
+        public async Task OnGetAsync(int? id, int? categoryID, string sortOrder, string searchString)
+        {
+            IQueryable<string> authorQuery = from a in _context.Author
                                              orderby a.LastName
                                              select a.FullName;
 
@@ -38,6 +45,9 @@ namespace Blaga_Antonia_Lab2.Pages.Books
 
 
             BookD = new BookData();
+            TitleSort = String.IsNullOrEmpty(sortOrder) ? "title_desc" : "";
+            AuthorSort = sortOrder == "author" ? "author_desc" : "author";
+            CurrentFilter = searchString;
 
             BookD.Books = await _context.Book
                 .Include(b => b.Publisher)
@@ -48,16 +58,12 @@ namespace Blaga_Antonia_Lab2.Pages.Books
                 .OrderBy(b => b.Title)
                 .ToListAsync();
 
-
-            if (!string.IsNullOrEmpty(AuthorFilter))
+            if (!String.IsNullOrEmpty(searchString))
             {
-                BookD.Books = BookD.Books
-                    .Where(b => b.Author.FullName == AuthorFilter)
-                    .ToList();
+                BookD.Books = BookD.Books.Where(s => s.Author.FirstName.Contains(searchString)
+                || s.Author.LastName.Contains(searchString)
+                || s.Title.Contains(searchString));
             }
-
-
-
 
 
 
@@ -68,6 +74,23 @@ namespace Blaga_Antonia_Lab2.Pages.Books
 
                     .Where(i => i.ID == id.Value).Single();
                 BookD.Categories = book.BookCategories.Select(s => s.Category);
+            }
+            switch (sortOrder)
+            {
+                case "title_desc":
+                    BookD.Books = BookD.Books.OrderByDescending(s => s.Title);
+                    break;
+                case "author_desc":
+                    BookD.Books = BookD.Books.OrderByDescending(s => s.Author.FullName);
+                    break;
+                case "author":
+                    BookD.Books = BookD.Books.OrderBy(s => s.Author.FullName);
+                    break;
+                default:
+                    BookD.Books = BookD.Books.OrderBy(s => s.Title);
+                    break;
+
+
             }
         }
     }

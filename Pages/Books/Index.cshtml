@@ -10,32 +10,54 @@
 <p>
     <a asp-page="Create">Create New</a>
 </p>
+<form asp-page="./Index" method="get">   
+    
+    <div class="form-actions no-color">   
+        <p>        
+            Find by Book Title / Author Name:      
+            <input type="text" name="SearchString" value="@Model.CurrentFilter" 
+            /> 
+            <input type="submit" value="Search" class="btn btn-primary" /> |
+            <a asp-page="./Index">Back to full List</a> 
+        </p> 
+        </div> 
+        </form> 
 
-<form>
+<form asp-page="./Index" method="get">
     <p>
         Filter by Author:
         <select asp-for="AuthorFilter" asp-items="Model.AuthorNames" class="form-control d-inline w-auto">
             <option value="">All Authors</option>
         </select>
-        <input type="submit" value="Filter" class="btn btn-primary" />
-        <a asp-page="./Index" class="btn btn-secondary">Clear Filter</a>
+        <input type="submit" value="Filter" class="btn btn-secondary" />
+        <a asp-page="./Index" class="btn btn-secondary">Clear Author Filter</a>
     </p>
 </form>
+
 <table class="table">
     <thead>
         <tr>
+
             <th>
-                @Html.DisplayNameFor(model => model.Book[0].Title)
+                <a asp-page="./Index" asp-route-sortOrder="@Model.TitleSort" asp-route-searchString="@Model.CurrentFilter"> 
+                    @Html.DisplayNameFor(model => model.Book[0].Title)
+                </a> 
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Book[0].Author.FullName)
+
+           <th>
+                <a asp-page="./Index" asp-route-sortOrder="@Model.AuthorSort" asp-route-searchString="@Model.CurrentFilter">        
+                    @Html.DisplayNameFor(model => model.Book[0].Author.FullName)                
+                </a> 
             </th>
+          
             <th>
                 @Html.DisplayNameFor(model => model.Book[0].Price)
             </th>
             <th>
             @Html.DisplayNameFor(model => model.Book[0].PublishingDate)         
             </th>
+            
+
             <th>
                 @Html.DisplayNameFor(model => model.Book[0].Publisher.PublisherName)
 

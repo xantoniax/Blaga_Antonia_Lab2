@@ -1,11 +1,11 @@
-﻿@page
+﻿@page "{id:int?}"
 @model Blaga_Antonia_Lab2.Pages.Categories.IndexModel
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Categorii";
 }
 
-<h1>Index</h1>
+<h1>Index - Categorii</h1>
 
 <p>
     <a asp-page="Create">Create New</a>
@@ -20,12 +20,19 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.Category) {
-        <tr>
+        @foreach (var item in Model.CategoryData.Categories)
+        {
+            string selectedRow = "";
+            if (item.ID == Model.CategoryID)
+            {
+                selectedRow = "table-success";
+            }
+            <tr class="@selectedRow">
             <td>
                 @Html.DisplayFor(modelItem => item.CategoryName)
             </td>
-            <td>
+                <td>
+                    <a asp-page="./Index" asp-route-id="@item.ID">Select</a> |
                 <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
                 <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
                 <a asp-page="./Delete" asp-route-id="@item.ID">Delete</a>
@@ -34,3 +41,31 @@
 }
     </tbody>
 </table>
+@if (Model.CategoryData.Books != null)
+{
+    <hr />
+    <h3>Cărți din categoria selectată</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Titlu</th>
+                <th>Autor</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.CategoryData.Books)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Title)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Author.FullName) 
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+
