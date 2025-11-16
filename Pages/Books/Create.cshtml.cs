@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace Blaga_Antonia_Lab2.Pages.Books
 {
-  [Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin")]
     public class CreateModel : BookCategoriesPageModel 
     {  
         private readonly Blaga_Antonia_Lab2.Data.Blaga_Antonia_Lab2Context _context;
